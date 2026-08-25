@@ -1,0 +1,123 @@
+{
+  "name": "Topic 6: Data Transformation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0fc8469d-d4a6-44ea-822e-d655900fd45b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1686ef6-c906-4284-b0fb-bf29ce83fc3f",
+              "name": "Raw_Name",
+              "value": "Jane DOE",
+              "type": "string"
+            },
+            {
+              "id": "935cd06f-ca9f-4d75-bc70-e763499231c3",
+              "name": "contact_email",
+              "value": "JANE@Example.com",
+              "type": "string"
+            },
+            {
+              "id": "d26b86ce-a83e-4041-80f2-db15969d377e",
+              "name": "phone_number",
+              "value": "123-456-7890",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9e29ba89-a668-4f9d-a999-d89134dd1765",
+      "name": "Dirty Raw Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6e929a45-53d4-459e-ae5c-a76bf72453af",
+              "name": "cleanName",
+              "value": "={{ $json.Raw_Name.trim().toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "97a18027-6c5e-47b8-8b4b-2a24c1185b34",
+              "name": "cleanEmail",
+              "value": "={{ $json.contact_email }}",
+              "type": "string"
+            },
+            {
+              "id": "979fbb4e-62d0-4c7a-813b-940c320f46da",
+              "name": "cleanPhone",
+              "value": "={{ $json.phone_number.trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ad107660-b496-43a6-ae60-27fc10f39b80",
+      "name": "Reformat & Map"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Dirty Raw Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dirty Raw Data": {
+      "main": [
+        [
+          {
+            "node": "Reformat & Map",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5352c053-550e-4f30-b516-6706dbc2b6fa",
+  "meta": {
+    "instanceId": "32d999714f23050c32ac1eadb4b6b166d69de047d4973200529c27c0565e3cf7"
+  },
+  "nodeGroups": [],
+  "id": "9hoUVht2DfbaYhR7",
+  "tags": []
+}
